@@ -113,17 +113,21 @@ def pending_booking(result) -> list[dict]:
     return [req for i in interrupts for req in i.value["action_requests"]]
 
 
-def resume(agent, config, approve: bool, n_actions: int = 1, reason: str = ""):
-    """Continue a paused run with the human's decision (one per paused tool call)."""
+def decision_command(approve: bool, n_actions: int = 1, reason: str = "") -> Command:
+    """The Command that resumes a paused run with the human's decision
+    (one decision per paused tool call)."""
     if approve:
         decision = {"type": "approve"}
     else:
         decision = {"type": "reject"}
         if reason:
             decision["message"] = reason
-    return agent.invoke(
-        Command(resume={"decisions": [decision] * n_actions}), config=config
-    )
+    return Command(resume={"decisions": [decision] * n_actions})
+
+
+def resume(agent, config, approve: bool, n_actions: int = 1, reason: str = ""):
+    """Continue a paused run with the human's decision (blocking, no streaming)."""
+    return agent.invoke(decision_command(approve, n_actions, reason), config=config)
 
 
 # For LangGraph Studio (langgraph.json -> agent.py:agent).

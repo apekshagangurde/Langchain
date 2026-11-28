@@ -13,6 +13,9 @@ Long-term facts saved under /memories/ are kept across chats (until restart).
 
 Human-in-the-loop: when the agent calls book_hotel, the run pauses. The pending
 booking is shown with Approve / Reject buttons; clicking one resumes the run.
+
+Live steps ("Agent Theatre"): runs are streamed (streaming.py), so you watch the
+plan, each subagent and each tool call appear as they happen, not a spinner.
 """
 
 import uuid
@@ -21,7 +24,8 @@ import streamlit as st
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.memory import InMemoryStore
 
-from agent import build_agent, pending_booking, resume
+from agent import build_agent, decision_command, pending_booking
+from streaming import current_result, stream_steps
 
 
 @st.cache_resource
@@ -82,19 +86,56 @@ def show_result(result):
     todos = result.get("todos", [])
     if todos:
         with st.expander("Todo list"):
-            icons = {"completed": "✅", "in_progress": "🔄", "pending": "⏳"}
             for todo in todos:
-                st.write(f"{icons.get(todo['status'], '•')} {todo['content']}")
+                st.write(f"{TODO_ICONS.get(todo['status'], '•')} {todo['content']}")
 
 
-def run(step, *args, **kwargs):
-    """Call the agent with a spinner; show errors instead of crashing."""
-    try:
-        with st.spinner("Planning... (rate-limited, can take a minute)"):
-            return step(*args, **kwargs)
-    except Exception as e:  # bad API key, network, rate limit, ...
-        st.error(f"Agent failed: {e}")
-        st.stop()
+TODO_ICONS = {"completed": "✅", "in_progress": "🔄", "pending": "⏳"}
+
+
+def render_todos(box, todos):
+    """Redraw the plan in place each time the agent updates it."""
+    lines = [f"{TODO_ICONS.get(t['status'], '•')} {t['content']}" for t in todos]
+    box.markdown("**📋 Plan**\n\n" + "\n\n".join(lines))
+
+
+def render_event(ev):
+    """One line per step. Subagent steps are indented under their name."""
+    indent = "&nbsp;&nbsp;&nbsp;&nbsp;↳ " if ev["sub"] else ""
+    kind = ev["kind"]
+    if kind == "delegate":
+        st.markdown(f"🧭 **{ev['who']}** asks **{ev['to']}**: _{ev['text']}_")
+    elif kind == "tool_call":
+        st.markdown(f"{indent}🔧 **{ev['who']}** calls `{ev['tool']}({ev['text']})`")
+    elif kind == "tool_result":
+        st.markdown(f"{indent}📥 `{ev['tool']}` returned: {ev['text']}")
+    elif kind == "subagent_done":
+        st.markdown(f"✅ **{ev['from']}** reported back: _{ev['text']}_")
+    elif kind == "paused":
+        st.markdown("⏸️ **Paused**: waiting for your approval")
+
+
+def run_live(payload):
+    """Stream the run step by step into a status panel, then return the result.
+
+    payload: {"messages": [...]} for a new message, or a resume Command.
+    """
+    with st.status("TripMate is working… (rate-limited, can take a minute)", expanded=True) as status:
+        todo_box = st.empty()
+        try:
+            for ev in stream_steps(agent, payload, config):
+                if ev["kind"] == "todos":
+                    render_todos(todo_box, ev["todos"])
+                else:
+                    render_event(ev)
+        except Exception as e:  # bad API key, network, rate limit, ...
+            status.update(label="Agent failed", state="error", expanded=True)
+            st.error(f"Agent failed: {e}")
+            st.stop()
+        result = current_result(agent, config)
+        done_label = "Paused: needs your approval" if pending_booking(result) else "Done: see the steps"
+        status.update(label=done_label, state="complete", expanded=False)
+    return result
 
 
 # Show the conversation so far.
@@ -119,7 +160,7 @@ if st.session_state.pending:
         st.session_state.messages.append({"role": "user", "content": label})
         st.session_state.pending = []
         with st.chat_message("assistant"):
-            result = run(resume, agent, config, approve=approve, n_actions=n, reason=reason)
+            result = run_live(decision_command(approve, n_actions=n, reason=reason))
             show_result(result)
         st.rerun()
 
@@ -134,9 +175,7 @@ if prompt:
 
     with st.chat_message("assistant"):
         # Send only the new message; the checkpointer remembers earlier turns.
-        result = run(
-            agent.invoke, {"messages": [{"role": "user", "content": prompt}]}, config=config
-        )
+        result = run_live({"messages": [{"role": "user", "content": prompt}]})
         show_result(result)
     if st.session_state.pending:
         st.rerun()  # redraw so the Approve / Reject buttons appear

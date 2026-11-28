@@ -61,7 +61,7 @@ Docs: https://docs.langchain.com/oss/python/deepagents/async-subagents
 
 ## 2. Live streaming (see subagents while they work)
 
-- [ ] **2.1 `agent.stream(..., subgraphs=True)` in `app.py`**
+- [x] **2.1 `agent.stream(..., subgraphs=True)` in `app.py`**
   Show each tool call / subagent step as it happens instead of a spinner.
   *Done when:* you see "weather-agent → get_weather(...)" appear live.
 

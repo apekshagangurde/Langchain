@@ -4,6 +4,14 @@ Newest first. One entry per step / commit: what changed, which files, and why.
 
 ---
 
+## 2026-11-26 — Live step streaming ("Agent Theatre")
+
+**Branch:** `deep-agents-project1` · **Status:** committed
+
+- Added `streaming.py`: `stream_steps()` turns `agent.stream(..., subgraphs=True)` into UI events; `current_result()` reads the final state.
+- Updated `app.py`: a live status panel shows the plan, subagent calls and tool calls as they happen (also on Approve/Reject).
+- Added `decision_command()` in `agent.py` so a resume can be streamed too.
+
 ## 2026-11-26 — Plan: personal travel assistant (part 3)
 
 **Branch:** `deep-agents-project1` · **Status:** committed
