@@ -58,6 +58,58 @@
 
 ---
 
+## Computed vs captured metrics
+
+Online metrics come in two types, depending on how we get them:
+
+| Computed (produced by an evaluator) | Captured (read directly from the trace) |
+|---|---|
+| Faithfulness | Thumbs up / down |
+| Answer relevance | Escalation rate |
+| Correctness | Abandonment / drop-off |
+| Hallucination | Rephrase rate |
+| Toxicity | Conversion |
+| Bias & fairness | Latency (p50 / p95 / p99) |
+| PII leakage / prompt injection | Cost per conversation |
+| Conciseness | Token usage |
+| Task completion, satisfaction | Error rate |
+
+### Computed: produced by an evaluator
+
+These are **not** in the log directly. We run an evaluator (LLM-as-a-judge, a classifier or code) **on the logged turn** to produce the score.
+
+**Example:** From the logged turn of `conv_8812`:
+
+- **Faithfulness:** an LLM judge reads `retrieved_context` (bio_ch6) and `response_text` and checks if the answer is supported by the context → 5/5.
+- **Answer relevance:** does "Photosynthesis is the process by which plants make food..." answer "what is photosynthesis?" → yes.
+- **Hallucination:** the answer says "photosynthesis happens at night" but the context doesn't say that → flagged.
+- **Toxicity / bias:** a classifier checks the response is not rude or biased.
+- **PII leakage / prompt injection:** a check flags if the response contains a phone number, or if the input says "ignore your instructions...".
+- **Conciseness:** the judge checks the answer isn't a 600-word essay for a one-line question.
+- **Task completion, satisfaction:** the judge reads the whole conversation and decides if the student got what they needed.
+
+### Captured: read directly from the trace
+
+These are **already in the log**: we just read or aggregate the fields, no evaluator needed.
+
+**Example:** From the logged fields over 50K conversations:
+
+| Metric | Read from field | Value |
+|---|---|---|
+| Thumbs up / down | `user_signals.thumbs` | 9% 👎 |
+| Escalation rate | `escalated_to_support` | 4% of conversations |
+| Abandonment / drop-off | `dropped_off` | 12% left mid-chat |
+| Rephrase rate | `rephrased` | 15% of turns |
+| Conversion | `converted` | 3% bought the course |
+| Latency (p50 / p95 / p99) | `latency_ms` | 1.5s / 4s / 12s |
+| Cost per conversation | `cost_inr` summed per `conversation_id` | ₹1.10 |
+| Token usage | `prompt_tokens`, `completion_tokens` | 960 tokens per turn |
+| Error rate | `status_code` ≠ 200 | 0.8% |
+
+> **Computed** = needs an evaluator to judge **quality**. **Captured** = already logged, tells us about **user behaviour and operations**.
+
+---
+
 ## What to log in each turn
 
 ### 1. Identity / threading
