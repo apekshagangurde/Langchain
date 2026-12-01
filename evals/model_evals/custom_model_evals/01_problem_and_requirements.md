@@ -1,5 +1,7 @@
 # Case Study: Choosing an LLM for "Ask Cricinfo" (Text-to-SQL)
 
+**Part 1 of 4: Problem and requirements** · [Part 2: Shortlisting](02_shortlisting_with_leaderboards.md) · [Part 3: Running the custom eval](03_running_the_custom_eval.md) · [Part 4: Results and decision](04_results_and_decision.md)
+
 ## The problem
 
 ESPNcricinfo is one of the biggest live-cricket-score websites. During a live match, fans send questions alongside the text commentary:
@@ -167,4 +169,4 @@ How we'll check it:
 | Deployment | Public APIs allowed and preferred |
 | Correctness | **Must be high**; no wrong records, no hallucinated stats |
 
-**Next:** take these requirements to the leaderboards, shortlist 5–10 candidates (stage 2), then run custom model evals on our own cricket questions (stage 3).
+**Next:** [Part 2: Shortlisting with leaderboards](02_shortlisting_with_leaderboards.md)
