@@ -1,6 +1,6 @@
 # RAG Application Evals, Part 1: Judgment-Based Metrics and Why G-Eval Exists
 
-**Previous:** [Pipeline evals, Part 2: Results](pipeline_evals_results.md) · Big picture: [Building an eval suite](rag_eval_suite.md)
+**Part 1** · [Part 2: How G-Eval works](application_evals_02_how_geval_works.md) · [Part 3: Setup and correctness](application_evals_03_quality_metrics_with_geval.md) · [Part 4: Completeness and style](application_evals_04_completeness_and_style.md) · Previous: [Pipeline evals, Part 2: Results](pipeline_evals_results.md) · Big picture: [Building an eval suite](rag_eval_suite.md)
 
 The component and pipeline levels are done. The last level of the offline eval suite is the **application level**, which has three parts:
 
@@ -152,4 +152,4 @@ That's why **LLM-as-judge is not used directly** like this in industry for judgm
 
 G-Eval brings in a judge LLM (the paper found **GPT-4** works best). It first asks the judge to use **chain-of-thought (CoT)** to convert the one-line criteria into detailed **evaluation steps**, the tight rulebook that was missing in the direct approach.
 
-*(The remaining steps of G-Eval, and implementing correctness, completeness and style with it, continue in the next part.)*
+**Next:** [Part 2: How G-Eval works](application_evals_02_how_geval_works.md)
