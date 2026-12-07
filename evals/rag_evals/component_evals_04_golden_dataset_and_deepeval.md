@@ -1,6 +1,6 @@
 # RAG Component Evals, Part 4: Building the Golden Dataset and DeepEval Basics
 
-[Part 1: Setup and retriever](component_evals_01_project_and_retriever.md) · [Part 2: Retriever metrics](component_evals_02_retriever_metrics.md) · [Part 3: Contextual recall and precision](component_evals_03_contextual_recall_precision.md) · **Part 4 of 5: Golden dataset and DeepEval** · [Part 5: Running and improving](component_evals_05_running_and_improving.md)
+[Part 1: Setup and retriever](component_evals_01_project_and_retriever.md) · [Part 2: Retriever metrics](component_evals_02_retriever_metrics.md) · [Part 3: Contextual recall and precision](component_evals_03_contextual_recall_precision.md) · **Part 4 of 7: Golden dataset and DeepEval** · [Part 5: Running and improving](component_evals_05_running_and_improving.md) · [Part 6: Generator metrics](component_evals_06_generator.md) · [Part 7: Generator eval and tuning](component_evals_07_generator_eval_and_tuning.md)
 
 ---
 
