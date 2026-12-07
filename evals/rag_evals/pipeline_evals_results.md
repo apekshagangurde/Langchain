@@ -92,4 +92,4 @@ Application level: ⬜ Quality: correctness, completeness, style
 Then:              ⬜ Regression testing, online evals
 ```
 
-Next: [Regression testing and online evals](regression_testing_and_online_evals.md)
+**Next:** [Application evals, Part 1: Judgment-based metrics and G-Eval](application_evals_01_judgment_metrics_and_geval.md)
