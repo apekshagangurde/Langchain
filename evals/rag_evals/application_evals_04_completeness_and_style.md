@@ -95,3 +95,5 @@ Application level: ✅ Quality: correctness 0.84, completeness 0.75, style ~0.74
                    ⬜ Safety, ops
 Then:              ⬜ Regression testing, online evals
 ```
+
+**Next:** [Safety evals, Part 1: LLM safety basics](safety_evals_01_llm_safety.md)
