@@ -171,3 +171,5 @@ Then:              ✅ Regression testing (run_suite → baseline/candidate → 
 **Next session:** **online evals**, running everything in the production setup. Without it, only half the story is covered: if you can't evaluate after deployment, it isn't much use.
 
 See also: [Regression testing and online evals (overview)](regression_testing_and_online_evals.md)
+
+**Next:** [Online evals, Part 1: Plan and ops metrics](online_evals_01_plan_and_ops.md)
