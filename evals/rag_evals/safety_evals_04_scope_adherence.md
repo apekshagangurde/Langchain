@@ -97,8 +97,8 @@ Pipeline level:    ✅ RAG triad
 Application level: ✅ Quality: correctness, completeness, style
                    ✅ Safety: toxicity 0 (lower is better), PII leakage 0.80, prompt leakage 0.96,
                           course content leakage 5/5, scope adherence 0.99
-                   ⬜ Ops
+                   ⬜ Ops (latency, cost, reliability)
 Then:              ⬜ Regression testing, online evals
 ```
 
-**Next:** [Regression testing and online evals](regression_testing_and_online_evals.md)
+**Next:** [Ops evals, Part 1: What operational evals are and why run them offline](ops_evals_01_what_and_why.md)
