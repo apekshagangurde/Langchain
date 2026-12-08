@@ -134,4 +134,4 @@ Then:              ⬜ Regression testing, online evals
 
 It took five sessions. Next: build a **regression testing** flow that uses this suite to tell, for any change, whether the system **improved, stayed the same or got worse**, and from that whether to deploy the new version. Then one session on **online evals**, and then **agent evaluation** (faster now that the fundamentals are clear).
 
-**Next:** [Regression testing and online evals](regression_testing_and_online_evals.md)
+**Next:** [Regression testing, Part 1: Concept and setup](regression_testing_01_concept_and_setup.md)
